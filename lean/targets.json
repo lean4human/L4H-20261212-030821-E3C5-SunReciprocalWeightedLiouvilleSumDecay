@@ -24,6 +24,30 @@
           "value": "这一衰减速度刻画了倒数加权刘维尔函数部分和的正负抵消，并与黎曼猜想等价。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one contributes one, an integer cutoff includes its endpoint, and exponent parameter one half gives a zeroth power.",
+        "correspondence": {
+          "conclusion": "For each exponent parameter, the magnitude of the weighted sum is eventually bounded by a constant times the cutoff raised to the parameter minus one half.",
+          "correspondence": "The natural floor and closed finite interval give the original finite sum. The quantifiers and real power give its big O bound at positive infinity.",
+          "definitions": "The summand is the Liouville sign divided by the positive integer index. The sign uses the count of prime factors with multiplicity.",
+          "hypotheses": "The exponent parameter is a positive real number. The real cutoff is on an eventual tail that starts at or above two.",
+          "reviewer": "site-review-mSgvQp_TguhzibnezjJBXL7awl60gIGASgduqilJD2o",
+          "scope": "The frozen proposition is the unconditional estimate of the starred sum. The distinct-prime sum and the strict linear bound for the unweighted signed sum are further assertions in Sun’s conjecture.",
+          "source_statement": "Zhi-Wei Sun, On a Pair of Zeta Functions, thirteenth arXiv version, page six, Conjecture One dot One, starred sum in the first sentence."
+        },
+        "dependencies": "The Lean target imports Mathlib for the prime factor count, the natural floor, the finite sum, and real absolute value and power.",
+        "domains": "The index is a positive natural number. The exponent parameter, cutoff, constant, threshold and weighted sum are real.",
+        "evidence": {
+          "audit_sha256": "865e60f46eeb8077f7e355847db500ecc6f7fcbd4b846637ec046a13a6f92807",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e59997bc49f93af9724d35089f4a019f5abaf48d599383697f68292a760ff424"
+        },
+        "nonvacuity": "The real tail is unbounded for each real threshold. Parameters strictly between zero and one half impose decay throughout the tail.",
+        "preparer": "site-publication-72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
+        "reviewer": "site-review-mSgvQp_TguhzibnezjJBXL7awl60gIGASgduqilJD2o",
+        "source_sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70",
+        "target_digest": "fde5c21fb6e86992defdee9e64277e6058c0f422fa6619064c2bc2105e08fc22"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
         "sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fde5c21fb6e86992defdee9e64277e6058c0f422fa6619064c2bc2105e08fc22"
     }
   }

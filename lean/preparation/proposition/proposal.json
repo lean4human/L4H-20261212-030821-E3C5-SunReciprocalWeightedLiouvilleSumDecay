@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For real $x\\ge 2$, define\n$$\nV_1^*(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\Omega(n)}}{n},\n$$\nwhere the sum is over positive integers.",
+      "id": "weighted-liouville-sum",
+      "lean_fragment": "        |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n          (fun n => ((-1 : ℝ) ^ ArithmeticFunction.cardFactors n) / (n : ℝ))|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $\\varepsilon>0$, the estimate asks for a constant $C>0$ and a real threshold $X\\ge 2$ such that $|V_1^*(x)|\\le Cx^{\\varepsilon-1/2}$ for every real $x\\ge X$. The constant and threshold may depend on $\\varepsilon$.",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε →\n    ∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n      ∀ x : ℝ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nV_1^*(x)=O_{\\varepsilon}\\!\\left(x^{\\varepsilon-1/2}\\right)\n\\qquad (x\\to+\\infty)\n$$\nhold for every real $\\varepsilon>0$?",
+      "id": "power-rate",
+      "lean_fragment": "        |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n          (fun n => ((-1 : ℝ) ^ ArithmeticFunction.cardFactors n) / (n : ℝ))| ≤\n          C * Real.rpow x (ε - (1 : ℝ) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers the starred sum in the first sentence of Sun’s conjecture. It makes explicit the positive constant and real threshold for each positive exponent parameter.",
+      "credit": "Zhi-Wei Sun proposed the estimate and proved that the corresponding infinite series has sum zero. His theorem also gives a logarithmic bound for the partial sums. The classical Möbius summatory estimate under the Riemann hypothesis provides background for the equivalence.",
+      "motivation": "The Liouville sign records the parity of the number of prime factors counted with multiplicity. The conjecture measures the speed of cancellation in its reciprocal-weighted partial sums and is equivalent to the Riemann hypothesis.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For real $x\\ge 2$, define\n$$\nV_1^*(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\Omega(n)}}{n},\n$$\nwhere the sum is over positive integers. Does\n$$\nV_1^*(x)=O_{\\varepsilon}\\!\\left(x^{\\varepsilon-1/2}\\right)\n\\qquad (x\\to+\\infty)\n$$\nhold for every real $\\varepsilon>0$?",
+      "title": "Sun’s conjecture on the decay of reciprocal-weighted Liouville sums"
+    },
+    "zh": {
+      "contribution": "本条目形式化孙智伟猜想一点一首句中的带星号情形，明确每个正实数指数参数对应的正常数和实数阈值。",
+      "credit": "孙智伟提出这一估计，并证明相应无穷级数的和为零。他的定理还给出部分和的对数型上界。黎曼猜想下的经典莫比乌斯部分和估计为这一等价关系提供背景。",
+      "motivation": "刘维尔函数的符号记录按重数计的素因子个数的奇偶性。该猜想刻画其倒数加权部分和的抵消速度，并与黎曼猜想等价。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，且 $\\Omega(1)=0$。对实数 $x\\ge 2$，定义\n$$\nV_1^*(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\Omega(n)}}{n},\n$$\n其中求和遍历满足所示范围的正整数。对每个实数 $\\varepsilon>0$，下列估计是否成立？\n$$\nV_1^*(x)=O_{\\varepsilon}\\!\\left(x^{\\varepsilon-1/2}\\right)\n\\qquad (x\\to+\\infty)\n$$",
+      "title": "孙智伟关于倒数加权刘维尔函数部分和衰减的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030821-E3C5-SunReciprocalWeightedLiouvilleSumDecay",
+  "review_scope": {
+    "boundary_cases": "The index one contributes one, an integer cutoff includes its endpoint, and exponent parameter one half gives a zeroth power.",
+    "correspondence": {
+      "conclusion": "For each exponent parameter, the magnitude of the weighted sum is eventually bounded by a constant times the cutoff raised to the parameter minus one half.",
+      "correspondence": "The natural floor and closed finite interval give the original finite sum. The quantifiers and real power give its big O bound at positive infinity.",
+      "definitions": "The summand is the Liouville sign divided by the positive integer index. The sign uses the count of prime factors with multiplicity.",
+      "hypotheses": "The exponent parameter is a positive real number. The real cutoff is on an eventual tail that starts at or above two.",
+      "reviewer": "site-review-mSgvQp_TguhzibnezjJBXL7awl60gIGASgduqilJD2o",
+      "scope": "The frozen proposition is the unconditional estimate of the starred sum. The distinct-prime sum and the strict linear bound for the unweighted signed sum are further assertions in Sun’s conjecture.",
+      "source_statement": "Zhi-Wei Sun, On a Pair of Zeta Functions, thirteenth arXiv version, page six, Conjecture One dot One, starred sum in the first sentence."
+    },
+    "dependencies": "The Lean target imports Mathlib for the prime factor count, the natural floor, the finite sum, and real absolute value and power.",
+    "domains": "The index is a positive natural number. The exponent parameter, cutoff, constant, threshold and weighted sum are real.",
+    "nonvacuity": "The real tail is unbounded for each real threshold. Parameters strictly between zero and one half impose decay throughout the tail.",
+    "preparer": "site-publication-72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
+    "reviewer": "site-review-mSgvQp_TguhzibnezjJBXL7awl60gIGASgduqilJD2o",
+    "source_sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70",
+    "target_digest": "fde5c21fb6e86992defdee9e64277e6058c0f422fa6619064c2bc2105e08fc22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page six, Conjecture One dot One, reciprocal-weighted Liouville sum in the first sentence.",
+    "path": "README.md",
+    "prior_credit": "Sun posed the weighted estimate and proved the vanishing of the corresponding infinite series and a logarithmic bound. The classical Möbius summatory estimate under the Riemann hypothesis gives the proposed rate by convolution and partial summation. Conversely, the proposed rate yields the Riemann hypothesis through the Dirichlet series of the Liouville function.",
+    "revision": "72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
+    "sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70"
+  },
+  "source_digest": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70",
+  "sources": {
+    "README.md": {
+      "sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n      ∀ x : ℝ, X ≤ x →\n        |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n          (fun n => ((-1 : ℝ) ^ ArithmeticFunction.cardFactors n) / (n : ℝ))| ≤\n          C * Real.rpow x (ε - (1 : ℝ) / 2)\n",
+    "state": "preparing",
+    "target_digest": "fde5c21fb6e86992defdee9e64277e6058c0f422fa6619064c2bc2105e08fc22"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one contributes one. The natural floor preserves inclusion of integer endpoints and gives the correct final index at a noninteger cutoff.",
+      "clause": "weighted-liouville-sum",
+      "conclusion": "The finite sum inside the absolute value is exactly the reciprocal-weighted starred sum in the source.",
+      "definitions": "The arithmetic function cardFactors counts prime factors with multiplicity. The sign is minus one raised to that count, and the weight is the reciprocal of the positive index.",
+      "dependencies": "Mathlib provides the finite sum, natural floor, arithmetic function and real coercion used in the summand.",
+      "hypotheses": "The cutoff is at least two on the tail, and each index in the closed natural interval is at least one.",
+      "nonvacuity": "Every admissible cutoff includes one and two, and each denominator is positive.",
+      "quantifiers": "At each admissible real cutoff the sum runs over all positive integers up to and including the cutoff.",
+      "scope_and_credit": "Sun defines the Liouville function on page two. His first sentence on page six states the conjecture for the starred sum, alongside a companion sum that counts distinct prime divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter zero is excluded by the strict premise. The weak lower bound on the cutoff includes the threshold itself. Any eventual threshold may be enlarged to at least two.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The same pair of witnesses supplies the claimed upper bound for every cutoff on the tail.",
+      "definitions": "The constant and threshold are the witnesses for big O at positive infinity. The order of quantifiers allows both witnesses to depend on the exponent parameter.",
+      "dependencies": "This clause uses real order and expands the eventual quantifiers implicit in big O.",
+      "hypotheses": "The exponent parameter must be strictly positive. A threshold of at least two keeps the cutoffs within the domain in Theorem One dot Four.",
+      "nonvacuity": "Every permitted real threshold gives a nonempty unbounded tail, and strictly positive exponent parameters exist.",
+      "quantifiers": "For each positive real exponent parameter there exist a positive constant and a real threshold, followed by a universal quantifier over all real cutoffs in the tail.",
+      "scope_and_credit": "Sun states the estimate for every positive exponent parameter. The frozen statement preserves the unconditional formulation of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one half this is a zeroth power. Smaller positive parameters demand decay, and larger parameters are covered by the same quantifier.",
+      "clause": "power-rate",
+      "conclusion": "The magnitude of the sum is at most the positive constant times the indicated power of the cutoff. This is the big O estimate proposed in the paper.",
+      "definitions": "The absolute value is the magnitude of the real weighted sum. The exponent on the real cutoff equals the exponent parameter minus one half.",
+      "dependencies": "Mathlib provides the real absolute value and real power. Sun’s logarithmic bound is a partial result on the conjectured rate.",
+      "hypotheses": "Every admissible cutoff is positive, so the real power has its usual positive-base meaning for all permitted exponents.",
+      "nonvacuity": "Each parameter strictly between zero and one half imposes a positive-power decay requirement on an unbounded set of cutoffs.",
+      "quantifiers": "The upper bound applies uniformly on the real tail for each fixed positive exponent parameter.",
+      "scope_and_credit": "Sun conjectures the power bound on page six. His theorem on logarithmic decay and his zero sum identity establish part of the result. The Riemann hypothesis is background for the equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e59997bc49f93af9724d35089f4a019f5abaf48d599383697f68292a760ff424",
+  "repository": "lean4human/L4H-20261212-030821-E3C5-SunReciprocalWeightedLiouvilleSumDecay",
+  "reviewer_operation": "site-review-mSgvQp_TguhzibnezjJBXL7awl60gIGASgduqilJD2o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun states the power estimate for both reciprocal-weighted sums on page six. The frozen target covers the complete starred-sum assertion, including multiplicity, reciprocal weights, real cutoffs and every positive exponent parameter. The eventual quantifiers give the meaning of big O on an unbounded real tail. The article proves a logarithmic bound and shows the infinite series has sum zero. Its companion assertion uses a different factor count.",
+  "source_digest": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70",
+  "target_id": "proposition"
+}
