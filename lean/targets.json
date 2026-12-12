@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030821-E3C5-SunReciprocalWeightedLiouvilleSumDecay",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For real $x\\ge 2$, define\n$$\nV_1^*(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\Omega(n)}}{n},\n$$\nwhere the sum is over positive integers. Does\n$$\nV_1^*(x)=O_{\\varepsilon}\\!\\left(x^{\\varepsilon-1/2}\\right)\n\\qquad (x\\to+\\infty)\n$$\nhold for every real $\\varepsilon>0$?",
+          "title": "Sun’s conjecture on the decay of reciprocal-weighted Liouville sums",
+          "value": "The rate quantifies cancellation in the reciprocal-weighted Liouville sum and is equivalent to the Riemann hypothesis."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，且 $\\Omega(1)=0$。对实数 $x\\ge 2$，定义\n$$\nV_1^*(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\Omega(n)}}{n},\n$$\n其中求和遍历满足所示范围的正整数。对每个实数 $\\varepsilon>0$，下列估计是否成立？\n$$\nV_1^*(x)=O_{\\varepsilon}\\!\\left(x^{\\varepsilon-1/2}\\right)\n\\qquad (x\\to+\\infty)\n$$",
+          "title": "孙智伟关于倒数加权刘维尔函数部分和衰减的猜想",
+          "value": "这一衰减速度刻画了倒数加权刘维尔函数部分和的正负抵消，并与黎曼猜想等价。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page six, Conjecture One dot One, reciprocal-weighted Liouville sum in the first sentence.",
+        "path": "README.md",
+        "prior_credit": "Sun posed the weighted estimate and proved the vanishing of the corresponding infinite series and a logarithmic bound. The classical Möbius summatory estimate under the Riemann hypothesis gives the proposed rate by convolution and partial summation. Conversely, the proposed rate yields the Riemann hypothesis through the Dirichlet series of the Liouville function.",
+        "revision": "72c65a791bd777c1e7a19dfb6b3aa31b3df36747",
+        "sha256": "68a9955135738ec6ef1ffd952899c92957da22eea985b61d610a48a557adef70"
+      },
+      "state": "preparing",
+      "target_digest": "fde5c21fb6e86992defdee9e64277e6058c0f422fa6619064c2bc2105e08fc22"
+    }
+  }
 }
